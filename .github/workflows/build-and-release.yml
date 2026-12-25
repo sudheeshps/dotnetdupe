@@ -256,4 +256,4 @@ jobs:
       run: |
         nuget source Add -Name "GitHub" -Source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" -UserName "${{ github.repository_owner }}" -Password "${{ secrets.GITHUB_TOKEN }}"
         nuget push artifacts\*.nupkg -Source "GitHub" -ApiKey "${{ secrets.GITHUB_TOKEN }}" -SkipDuplicate
-
+
