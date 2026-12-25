@@ -212,15 +212,25 @@ jobs:
     - name: Organize Artifacts for Packaging
       run: |
         mkdir -p bin/x64/Release
+        mkdir -p bin/x64/Debug
         mkdir -p build-wsl
+        mkdir -p build-wsl/Debug
         
         # Windows Release
         cp artifacts-temp/win-x64-Release/DotNetDupe.dll bin/x64/Release/
         cp artifacts-temp/win-x64-Release/DotNetDupe.lib bin/x64/Release/
         cp artifacts-temp/win-x64-Release/DotNetDupe.pdb bin/x64/Release/
+
+        # Windows Debug
+        cp artifacts-temp/win-x64-Debug/DotNetDupe.dll bin/x64/Debug/
+        cp artifacts-temp/win-x64-Debug/DotNetDupe.lib bin/x64/Debug/
+        cp artifacts-temp/win-x64-Debug/DotNetDupe.pdb bin/x64/Debug/
         
         # Linux Release
         cp artifacts-temp/linux-x64-Release/libDotNetDupe.so build-wsl/
+
+        # Linux Debug
+        cp artifacts-temp/linux-x64-Debug/libDotNetDupe.so build-wsl/Debug/
 
     - name: Generate NuGet README & Run Quality Gate Checks
       shell: powershell
@@ -246,4 +256,4 @@ jobs:
       run: |
         nuget source Add -Name "GitHub" -Source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" -UserName "${{ github.repository_owner }}" -Password "${{ secrets.GITHUB_TOKEN }}"
         nuget push artifacts\*.nupkg -Source "GitHub" -SkipDuplicate
-
+
