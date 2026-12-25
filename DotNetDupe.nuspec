@@ -2,10 +2,14 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>DotNetDupe</id>
-    <version>5.0.6</version>
+    <version>5.1.0</version>
     <authors>Sudheesh Subramanian</authors>
     <description>A modern, cross-platform C++ Base Class Library (BCL) bringing the elegance, productivity, and familiar APIs of .NET to C++.</description>
-    <releaseNotes>v5.0.6 (Latest)
+    <releaseNotes>v5.1.0 (Latest)
+- Added Debug native binaries (DLL, LIB, PDB for Windows x64; libDotNetDupe.so for Linux x64) under runtimes/&lt;rid&gt;/native/Debug/ to prevent CRT/heap mismatches in Debug consumer builds.
+- Updated DotNetDupe.targets to automatically select Debug vs. Release binaries based on MSBuild UseDebugLibraries / Configuration while preserving 100% backward-compatible Release paths and supporting consumer override via DotNetDupe_Config.
+
+v5.0.6
 - Added Environment::GetTickCount64() and Environment::TickCount64() for cross-platform monotonic millisecond uptime.
 - Added Diagnostics::EtwLogReader::ExportChannel() for native EVTX channel exporting.
 - Added Collections::Generic::LruCache&lt;TKey, TValue&gt; thread-safe bounded LRU cache with zero raw pointer allocations.
@@ -79,6 +83,9 @@ v5.0.0
     <file src="bin\x64\Release\DotNetDupe.dll" target="runtimes\win-x64\native\DotNetDupe.dll" />
     <file src="bin\x64\Release\DotNetDupe.lib" target="runtimes\win-x64\native\DotNetDupe.lib" />
     <file src="bin\x64\Release\DotNetDupe.pdb" target="runtimes\win-x64\native\DotNetDupe.pdb" />
+    <file src="bin\x64\Debug\DotNetDupe.dll" target="runtimes\win-x64\native\Debug\DotNetDupe.dll" />
+    <file src="bin\x64\Debug\DotNetDupe.lib" target="runtimes\win-x64\native\Debug\DotNetDupe.lib" />
+    <file src="bin\x64\Debug\DotNetDupe.pdb" target="runtimes\win-x64\native\Debug\DotNetDupe.pdb" />
     <file src="external\openssl-4.0.1\x64\bin\libssl-4-x64.dll" target="runtimes\win-x64\native\libssl-4-x64.dll" />
     <file src="external\openssl-4.0.1\x64\bin\libcrypto-4-x64.dll" target="runtimes\win-x64\native\libcrypto-4-x64.dll" />
     
@@ -88,6 +95,7 @@ v5.0.0
 
     <!-- Linux x64 -->
     <file src="build-wsl\libDotNetDupe.so" target="runtimes\linux-x64\native\libDotNetDupe.so" />
+    <file src="build-wsl\Debug\libDotNetDupe.so" target="runtimes\linux-x64\native\Debug\libDotNetDupe.so" />
     <file src="external\openssl-4.0.1\linux-x64\lib\libssl.so.4" target="runtimes\linux-x64\native\libssl.so.4" />
     <file src="external\openssl-4.0.1\linux-x64\lib\libssl.so" target="runtimes\linux-x64\native\libssl.so" />
     <file src="external\openssl-4.0.1\linux-x64\lib\libcrypto.so.4" target="runtimes\linux-x64\native\libcrypto.so.4" />

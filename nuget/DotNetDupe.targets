@@ -4,6 +4,14 @@
     <DotNetDupe_props_imported>true</DotNetDupe_props_imported>
     <DotNetDupe_Platform Condition="'$(Platform)' == 'Win32'">win-x86</DotNetDupe_Platform>
     <DotNetDupe_Platform Condition="'$(Platform)' == 'x64' OR '$(Platform)' == 'AnyCPU'">win-x64</DotNetDupe_Platform>
+    <DotNetDupe_Config Condition="'$(DotNetDupe_Config)' == '' AND ('$(UseDebugLibraries)' == 'true' OR '$(Configuration)' == 'Debug')">Debug</DotNetDupe_Config>
+    <DotNetDupe_Config Condition="'$(DotNetDupe_Config)' == ''">Release</DotNetDupe_Config>
+    <DotNetDupe_NativeDir>$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\</DotNetDupe_NativeDir>
+    <DotNetDupe_BinDir Condition="'$(DotNetDupe_Config)' == 'Debug'">$(DotNetDupe_NativeDir)Debug\</DotNetDupe_BinDir>
+    <DotNetDupe_BinDir Condition="'$(DotNetDupe_Config)' != 'Debug'">$(DotNetDupe_NativeDir)</DotNetDupe_BinDir>
+    <DotNetDupe_LinuxNativeDir>$(MSBuildThisFileDirectory)..\..\runtimes\linux-x64\native\</DotNetDupe_LinuxNativeDir>
+    <DotNetDupe_LinuxBinDir Condition="'$(DotNetDupe_Config)' == 'Debug'">$(DotNetDupe_LinuxNativeDir)Debug\</DotNetDupe_LinuxBinDir>
+    <DotNetDupe_LinuxBinDir Condition="'$(DotNetDupe_Config)' != 'Debug'">$(DotNetDupe_LinuxNativeDir)</DotNetDupe_LinuxBinDir>
   </PropertyGroup>
 
   <ItemDefinitionGroup>
@@ -15,7 +23,7 @@
   <!-- Windows Implementation -->
   <ItemDefinitionGroup Condition="'$(OS)' == 'Windows_NT'">
     <Link>
-      <AdditionalLibraryDirectories>$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DotNetDupe_BinDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>DotNetDupe.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
@@ -27,23 +35,23 @@
 
   <!-- Copy DLLs and PDBs to output for Windows -->
   <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\DotNetDupe.dll" />
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\DotNetDupe.pdb" Condition="Exists('$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\DotNetDupe.pdb')" />
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\libssl*.dll" />
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\$(DotNetDupe_Platform)\native\libcrypto*.dll" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_BinDir)DotNetDupe.dll" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_BinDir)DotNetDupe.pdb" Condition="Exists('$(DotNetDupe_BinDir)DotNetDupe.pdb')" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_NativeDir)libssl*.dll" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_NativeDir)libcrypto*.dll" />
   </ItemGroup>
 
   <!-- Linux Implementation -->
   <ItemDefinitionGroup Condition="'$(OS)' != 'Windows_NT'">
     <Link>
-      <AdditionalLibraryDirectories>$(MSBuildThisFileDirectory)..\..\runtimes\linux-x64\native\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DotNetDupe_LinuxBinDir);$(DotNetDupe_LinuxNativeDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>-lDotNetDupe;-lssl;-lcrypto;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
 
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\linux-x64\native\libDotNetDupe.so" />
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\linux-x64\native\libssl*.so*" />
-    <ReferenceCopyLocalPaths Include="$(MSBuildThisFileDirectory)..\..\runtimes\linux-x64\native\libcrypto*.so*" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_LinuxBinDir)libDotNetDupe.so" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_LinuxNativeDir)libssl*.so*" />
+    <ReferenceCopyLocalPaths Include="$(DotNetDupe_LinuxNativeDir)libcrypto*.so*" />
   </ItemGroup>
 </Project>

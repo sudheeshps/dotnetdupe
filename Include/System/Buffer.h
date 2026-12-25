@@ -48,9 +48,9 @@ namespace DotNetDupe {
                 if (count < 0)
                     throw ArgumentOutOfRangeException("count");
 
-                if (srcOffset + count > src.GetLength() * sizeof(T))
+                if (static_cast<size_t>(srcOffset) + static_cast<size_t>(count) > static_cast<size_t>(src.GetLength()) * sizeof(T))
                     throw ArgumentException("srcOffset + count > src.ByteLength");
-                if (dstOffset + count > dst.GetLength() * sizeof(T))
+                if (static_cast<size_t>(dstOffset) + static_cast<size_t>(count) > static_cast<size_t>(dst.GetLength()) * sizeof(T))
                     throw ArgumentException("dstOffset + count > dst.ByteLength");
 
                 /// Step: Copy contiguous byte segments from source into destination offset.
@@ -68,7 +68,7 @@ namespace DotNetDupe {
             static int ByteLength(Array<T>& array) {
                 if (array.IsNull())
                     throw ArgumentNullException("array");
-                return array.GetLength() * sizeof(T);
+                return static_cast<int>(static_cast<size_t>(array.GetLength()) * sizeof(T));
             }
 
             /// \brief Retrieves the byte at a specified location in a specified array.
